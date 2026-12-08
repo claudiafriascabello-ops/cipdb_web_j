@@ -1,0 +1,36 @@
+---
+title: "index.Rmd"
+author: "Claudia Frías Cabello"
+date: "2026-12-08"
+output: 
+  github_document:
+    html_preview: FALSE
+  
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, include = TRUE)
+```
+Portal web de resultados científicos.
+
+```{r librerias}
+library(dplyr)
+library(ggplot2)
+```
+
+
+```{r tabla}
+
+knitr::kable(head(mtcars, 6), align = "c", caption = "Primeras seis observaciones")
+
+```
+```{r grafico}
+
+mtcars |> 
+  ggplot(aes(x = am, y = mpg, colour = am))+
+  geom_jitter(width = 0.4, alpha = 0.3)+
+  geom_boxplot(show.legend = FALSE, outliers = FALSE)+
+  labs(title = "Distribución según transmisión", x = "", y = "millas/galon")
+
+```
+
